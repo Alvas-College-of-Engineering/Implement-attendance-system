@@ -14,18 +14,32 @@ public class DatabaseUtil {
         try {
             mongoClient = MongoClients.create(CONNECTION_STRING);
             mongoInitialized = true;
-            System.out.println("MongoDB client initialized with URI: " + CONNECTION_STRING);
+            System.out.println("✅ MongoDB client initialized successfully!");
+            System.out.println("   Database: " + DATABASE_NAME);
+            if (CONNECTION_STRING.contains("mongodb+srv")) {
+                System.out.println("   Connected to: MongoDB Atlas (Cloud)");
+            } else {
+                System.out.println("   Connected to: Local MongoDB");
+            }
         } catch (Exception e) {
-            System.err.println("Failed to initialize MongoDB client with URI: " + CONNECTION_STRING);
+            System.err.println("❌ Failed to initialize MongoDB client!");
+            System.err.println("   Check your MONGO_URI environment variable or ensure MongoDB is running locally.");
+            System.err.println("   MongoDB Atlas URI format: mongodb+srv://username:password@cluster.mongodb.net/");
+            System.err.println("   Error: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
     private static String initConnectionString() {
+        // Priority 1: Check for MongoDB Atlas URI
         String uri = System.getenv("MONGO_URI");
         if (uri != null && !uri.isBlank()) {
+            System.out.println("Using MONGO_URI from environment variables");
             return uri;
         }
+        
+        // Priority 2: Build from components
+        System.out.println("Building MongoDB connection from environment variables...");
         return buildConnectionString();
     }
 
@@ -53,7 +67,15 @@ public class DatabaseUtil {
 
     public static MongoDatabase getDatabase() {
         if (!isMongoAvailable()) {
-            throw new IllegalStateException("MongoDB client is not available. Check your MONGO_URI or MongoDB service.");
+            throw new IllegalStateException(
+                "❌ MongoDB is not available!\n" +
+                "To connect to MongoDB Atlas:\n" +
+                "  1. Set environment variable: MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/\n" +
+                "  2. Restart the application\n\n" +
+                "To use local MongoDB:\n" +
+                "  1. Ensure MongoDB is running on localhost:27017\n" +
+                "  2. Or set: MONGO_HOST, MONGO_PORT, MONGO_USER, MONGO_PASS"
+            );
         }
         return mongoClient.getDatabase(DATABASE_NAME);
     }
@@ -61,6 +83,7 @@ public class DatabaseUtil {
     public static void closeConnection() {
         if (mongoClient != null) {
             mongoClient.close();
+            System.out.println("MongoDB connection closed");
         }
     }
 }
