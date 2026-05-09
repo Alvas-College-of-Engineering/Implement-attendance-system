@@ -1,5 +1,11 @@
-/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/AttendanceServlet.java
+/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/com/attendance/Main.java
+/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/com/attendance/StatisticsPanel.java
+/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/com/attendance/MainFrame.java
+/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/com/attendance/Person.java
+/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/com/attendance/AddPersonPanel.java
+/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/com/attendance/RecordsPanel.java
 /Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/com/attendance/DatabaseUtil.java
-/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/AttendanceRecord.java
-/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/Person.java
-/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/AttendanceSystem.java
+/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/com/attendance/MarkAttendancePanel.java
+/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/com/attendance/AttendanceSystem.java
+/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/com/attendance/DashboardPanel.java
+/Users/sowmya/Documents/GitHub/Implement-attendance-system/src/main/java/com/attendance/AttendanceRecord.java

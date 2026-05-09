@@ -1,5 +1,4 @@
-com/attendance/AttendanceServlet.class
 com/attendance/Person.class
-com/attendance/AttendanceSystem.class
 com/attendance/DatabaseUtil.class
 com/attendance/AttendanceRecord.class
+com/attendance/AttendanceSystem.class
